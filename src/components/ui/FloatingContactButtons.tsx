@@ -3,7 +3,7 @@
 import { PhoneCall } from "lucide-react";
 
 export default function FloatingContactButtons() {
-  const phoneNumber = "917030839883";
+  const phoneNumber = "919170471804";
   const defaultMessage = encodeURIComponent(
     "Hi AAYUP Technologies Team! I visited your website and would like to discuss a project / get a quick quote."
   );
