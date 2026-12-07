@@ -38,7 +38,7 @@ const Navigation = () => {
     const loadDynamicProjects = () => {
       getDynamicData<ProjectItem[]>(DYNAMIC_KEYS.PROJECTS, PORTFOLIO_PROJECTS).then((data) => {
         if (isMounted && Array.isArray(data) && data.length > 0) {
-          setProjectsList(data);
+          setProjectsList(data.filter((p) => p.isActive !== false));
         }
       });
     };

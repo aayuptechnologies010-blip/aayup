@@ -3,6 +3,7 @@ export interface ProjectItem {
   title: string;
   category: string;
   isProduct?: boolean;
+  isActive?: boolean;
   shortDescription: string;
   fullDescription: string;
   image: string;

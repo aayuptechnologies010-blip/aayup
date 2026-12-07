@@ -16,7 +16,7 @@ export default function FeaturedProjectsSection() {
     const loadDynamicProjects = () => {
       getDynamicData<ProjectItem[]>(DYNAMIC_KEYS.PROJECTS, PORTFOLIO_PROJECTS).then((data) => {
         if (isMounted && Array.isArray(data) && data.length > 0) {
-          setProjects(data);
+          setProjects(data.filter((p) => p.isActive !== false));
         }
       });
     };
