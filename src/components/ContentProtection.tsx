@@ -1,0 +1,107 @@
+"use client";
+
+import { useEffect } from "react";
+
+export default function ContentProtection() {
+  useEffect(() => {
+    // 1. Disable console methods so no data/logs appear in browser console
+    if (typeof window !== "undefined") {
+      const noop = () => {};
+      const consoleMethods = [
+        "log",
+        "debug",
+        "info",
+        "warn",
+        "error",
+        "table",
+        "trace",
+        "dir",
+        "dirxml",
+        "group",
+        "groupCollapsed",
+        "groupEnd",
+        "time",
+        "timeEnd",
+        "profile",
+        "profileEnd",
+        "count",
+      ] as const;
+
+      consoleMethods.forEach((method) => {
+        try {
+          (window.console as any)[method] = noop;
+        } catch {
+          // ignore if read-only
+        }
+      });
+    }
+
+    // 2. Block right-click context menu (prevents Inspect, Save Image As, Copy Image)
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+      return false;
+    };
+
+    // 3. Block copy, cut, paste
+    const handleCopyCut = (e: ClipboardEvent) => {
+      e.preventDefault();
+      return false;
+    };
+
+    // 4. Block image & content dragging
+    const handleDragStart = (e: DragEvent) => {
+      e.preventDefault();
+      return false;
+    };
+
+    // 5. Block DevTools, View Source, Save, Print, Copy keyboard shortcuts
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+      const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+      // F12
+      if (e.key === "F12") {
+        e.preventDefault();
+        return false;
+      }
+
+      // Ctrl/Cmd + Shift + I / J / C / K (DevTools)
+      if (ctrlOrMeta && e.shiftKey && ["i", "j", "c", "k"].includes(key)) {
+        e.preventDefault();
+        return false;
+      }
+
+      // Ctrl/Cmd + U (View Source), S (Save), P (Print), C (Copy), X (Cut), A (Select All)
+      if (ctrlOrMeta && ["u", "s", "p", "c", "x", "a"].includes(key)) {
+        // Allow typing/copying inside form inputs & textareas if needed, otherwise block
+        const target = e.target as HTMLElement | null;
+        const isInput =
+          target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.isContentEditable);
+
+        if (!isInput || ["u", "s", "p"].includes(key)) {
+          e.preventDefault();
+          return false;
+        }
+      }
+    };
+
+    document.addEventListener("contextmenu", handleContextMenu);
+    document.addEventListener("copy", handleCopyCut);
+    document.addEventListener("cut", handleCopyCut);
+    document.addEventListener("dragstart", handleDragStart);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("contextmenu", handleContextMenu);
+      document.removeEventListener("copy", handleCopyCut);
+      document.removeEventListener("cut", handleCopyCut);
+      document.removeEventListener("dragstart", handleDragStart);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  return null;
+}

@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 
 import Script from "next/script";
 import FloatingContactButtons from "@/components/ui/FloatingContactButtons";
-import RecentActivityToast from "@/components/ui/RecentActivityToast";
+import ContentProtection from "@/components/ContentProtection";
 
 export default function RootLayout({
   children,
@@ -48,6 +48,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-background font-sans antialiased selection:bg-primary/20 selection:text-primary">
         <Providers>
+          <ContentProtection />
           <SmoothScrollToTop />
           <InitialLoader />
           <PageTransitionLoader />
