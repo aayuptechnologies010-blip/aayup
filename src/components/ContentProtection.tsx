@@ -54,10 +54,33 @@ export default function ContentProtection() {
       return false;
     };
 
-    // 5. Block DevTools, View Source, Save, Print, Copy keyboard shortcuts
+    // 5. Block DevTools, View Source, Save, Print, Copy & Screenshot keyboard shortcuts
     const handleKeyDown = (e: KeyboardEvent) => {
       const key = e.key.toLowerCase();
       const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+      // PrintScreen key
+      if (e.key === "PrintScreen") {
+        e.preventDefault();
+        document.body.style.filter = "blur(20px)";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("").catch(() => {});
+        }
+        setTimeout(() => {
+          document.body.style.filter = "";
+        }, 1500);
+        return false;
+      }
+
+      // macOS screenshot shortcuts (Cmd+Shift+3, Cmd+Shift+4, Cmd+Shift+5)
+      if (e.metaKey && e.shiftKey && ["3", "4", "5"].includes(key)) {
+        e.preventDefault();
+        document.body.style.filter = "blur(20px)";
+        setTimeout(() => {
+          document.body.style.filter = "";
+        }, 1500);
+        return false;
+      }
 
       // F12
       if (e.key === "F12") {
@@ -88,11 +111,29 @@ export default function ContentProtection() {
       }
     };
 
+    // 6. Blur content when window loses focus / tab hidden (deters snipping tools & screen capture)
+    const handleBlur = () => {
+      document.body.style.filter = "blur(16px)";
+    };
+    const handleFocus = () => {
+      document.body.style.filter = "";
+    };
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        document.body.style.filter = "blur(16px)";
+      } else {
+        document.body.style.filter = "";
+      }
+    };
+
     document.addEventListener("contextmenu", handleContextMenu);
     document.addEventListener("copy", handleCopyCut);
     document.addEventListener("cut", handleCopyCut);
     document.addEventListener("dragstart", handleDragStart);
     document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("blur", handleBlur);
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       document.removeEventListener("contextmenu", handleContextMenu);
@@ -100,6 +141,10 @@ export default function ContentProtection() {
       document.removeEventListener("cut", handleCopyCut);
       document.removeEventListener("dragstart", handleDragStart);
       document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("blur", handleBlur);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.body.style.filter = "";
     };
   }, []);
 

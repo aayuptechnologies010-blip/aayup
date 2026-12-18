@@ -294,3 +294,11 @@ img, svg {
   user-drag: none;
   -webkit-touch-callout: none;
 }
+
+/* Block Print / Save as PDF */
+@media print {
+  html, body {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
