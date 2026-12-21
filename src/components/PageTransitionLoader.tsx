@@ -18,9 +18,10 @@ export default function PageTransitionLoader() {
 
     // Trigger on route change
     setLoading(true);
+    // Keep the blur overlay brief so route content is never left looking blurred.
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 650);
+    }, 220);
 
     return () => clearTimeout(timer);
   }, [pathname]);
@@ -33,8 +34,8 @@ export default function PageTransitionLoader() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[9998] flex items-center justify-center bg-white/80 dark:bg-[#173B57]/85 backdrop-blur-md pointer-events-none"
+          transition={{ duration: 0.12 }}
+          className="fixed inset-0 z-[9998] flex items-center justify-center bg-white/80 dark:bg-[#173B57]/85 pointer-events-none"
         >
           {/* Logo animation with orbital rings */}
           <div className="relative flex flex-col items-center">
