@@ -5,7 +5,7 @@ export const siteConfig = {
   shortName: 'Aayup Technologies',
   description: 'Leading IT company providing Web Development, Mobile Apps, UI/UX Design, Cloud Solutions, Enterprise Software & AI Services.',
   url: 'https://www.aayuptechnologies.com',
-  ogImage: 'https://www.aayuptechnologies.com/og_image.png',
+  ogImage: 'https://www.aayuptechnologies.com/og_image.png?v=2',
   phone: '+91-9170471804',
   email: 'aayup.technologies.010@gmail.com',
   address: {
