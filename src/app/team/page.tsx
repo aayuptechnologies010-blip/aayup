@@ -10,7 +10,7 @@ import Chatbot from "@/components/Chatbot";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Our Team & Directors - Aayup Technologies | Leadership & Engineers",
+  title: "Our Team & Directors | Aayup Technologies",
   description:
     "Meet our Board of Directors, software architects, and engineering team powering scalable digital solutions at Aayup Technologies.",
 });

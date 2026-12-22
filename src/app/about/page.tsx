@@ -12,9 +12,9 @@ import Chatbot from "@/components/Chatbot";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: "About Us - Aayup Technologies | Vision, Mission & Innovation",
+  title: "About Us | Aayup Technologies Pvt. Ltd.",
   description:
-    "Learn about Aayup Technologies, our values, our expert software team, and our commitment to building intelligent digital solutions.",
+    "Learn about Aayup Technologies, our values, expert software engineering team, and commitment to building scalable digital solutions.",
 });
 
 export default function AboutPage() {

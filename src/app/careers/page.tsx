@@ -7,9 +7,9 @@ import Chatbot from "@/components/Chatbot";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Careers — Join Our Team at AAYUP Technologies",
+  title: "Careers | Join Aayup Technologies",
   description:
-    "Explore open roles at Aayup Technologies. Join our engineering, design, and AI teams. Remote-first culture, high-impact software, competitive pay, and rapid career progression.",
+    "Explore open software engineering, UI/UX design, and AI roles at Aayup Technologies. Join our team for high-impact projects and growth.",
 });
 
 export default function CareersPage() {
