@@ -6,6 +6,7 @@ export const DYNAMIC_KEYS = {
   PROJECTS: "aayup_dynamic_portfolio_projects",
   FAQS: "aayup_dynamic_faqs",
   ANNOUNCEMENT: "aayup_dynamic_announcement",
+  CERTIFICATIONS: "aayup_dynamic_certifications",
 } as const;
 
 const FILE_MAP: Record<string, string> = {
@@ -14,6 +15,7 @@ const FILE_MAP: Record<string, string> = {
   [DYNAMIC_KEYS.PROJECTS]: "portfolio_projects.json",
   [DYNAMIC_KEYS.FAQS]: "faqs.json",
   [DYNAMIC_KEYS.ANNOUNCEMENT]: "announcements.json",
+  [DYNAMIC_KEYS.CERTIFICATIONS]: "certifications.json",
 };
 
 /**

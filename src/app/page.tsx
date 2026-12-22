@@ -34,6 +34,9 @@ const TeamIntroSection = dynamic(() => import("@/components/sections/TeamIntroSe
 const TestimonialsSection = dynamic(() => import("@/components/sections/TestimonialsSection"), {
   loading: () => <div className="min-h-[200px]" />,
 });
+const CertificationsSection = dynamic(() => import("@/components/sections/CertificationsSection"), {
+  loading: () => <div className="min-h-[200px]" />,
+});
 const FAQSection = dynamic(() => import("@/components/sections/FAQSection"), {
   loading: () => <div className="min-h-[200px]" />,
 });
@@ -91,6 +94,9 @@ export default function HomePage() {
 
       {/* SECTION 14 — Genuine Client Testimonials */}
       <TestimonialsSection />
+
+      {/* SECTION 14.5 — Official Registrations & Certifications */}
+      <CertificationsSection />
 
       {/* SECTION 15 — Frequently Asked Questions (FAQ Accordion) */}
       <FAQSection />

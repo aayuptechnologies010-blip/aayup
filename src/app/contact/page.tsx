@@ -4,6 +4,7 @@ import ContactHero from "@/components/sections/ContactHero";
 import ContactSection from "@/components/sections/ContactSection";
 import TrustGuaranteesStrip from "@/components/sections/TrustGuaranteesStrip";
 import FAQSection from "@/components/sections/FAQSection";
+import CertificationsSection from "@/components/sections/CertificationsSection";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import { constructMetadata } from "@/lib/seo";
@@ -24,6 +25,7 @@ export default function ContactPage() {
       </div>
       <TrustGuaranteesStrip />
       <FAQSection />
+      <CertificationsSection />
       <Footer />
       <Chatbot />
     </main>

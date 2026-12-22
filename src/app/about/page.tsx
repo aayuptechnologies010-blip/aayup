@@ -5,6 +5,7 @@ import TrustGuaranteesStrip from "@/components/sections/TrustGuaranteesStrip";
 import AgencyComparisonSection from "@/components/sections/AgencyComparisonSection";
 import TechStackExplorer from "@/components/sections/TechStackExplorer";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import CertificationsSection from "@/components/sections/CertificationsSection";
 import FinalCTASection from "@/components/sections/FinalCTASection";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
@@ -25,6 +26,7 @@ export default function AboutPage() {
       <AgencyComparisonSection />
       <TechStackExplorer />
       <TestimonialsSection />
+      <CertificationsSection />
       <FinalCTASection />
       <Footer />
       <Chatbot />
