@@ -178,9 +178,14 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Email Us</h4>
-                    <a href="mailto:aayup.technologies.010@gmail.com" className="text-foreground/70 hover:text-primary transition-colors text-sm">
-                      info@aayuptechnologies.com
-                    </a>
+                    <div className="flex flex-col space-y-1">
+                      <a href="mailto:info@aayuptechnologies.com" className="text-foreground/80 hover:text-primary transition-colors text-sm font-medium">
+                        info@aayuptechnologies.com
+                      </a>
+                      <a href="mailto:aayup.technologies.010@gmail.com" className="text-foreground/70 hover:text-primary transition-colors text-sm">
+                        aayup.technologies.010@gmail.com
+                      </a>
+                    </div>
                   </div>
                 </div>
 

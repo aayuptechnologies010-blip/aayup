@@ -183,6 +183,14 @@ const Footer = () => {
             <div className="space-y-2 text-xs text-slate-300">
               <p>
                 <a
+                  href="mailto:info@aayuptechnologies.com"
+                  className="hover:text-white transition-colors font-medium text-cyan-300"
+                >
+                  info@aayuptechnologies.com
+                </a>
+              </p>
+              <p>
+                <a
                   href="mailto:aayup.technologies.010@gmail.com"
                   className="hover:text-white transition-colors"
                 >
